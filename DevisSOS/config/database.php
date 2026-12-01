@@ -1,7 +1,7 @@
 <?php
 class Database {
     private $host = "localhost:4306";
-    private $db_name = "devis_sos";
+    private $db_name = "";
     private $username = "root";
     private $password = "";
     private $conn;
