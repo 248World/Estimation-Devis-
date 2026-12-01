@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue sur la plateforme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative; 
+        }
+
+     
+        .watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: -1; 
+            pointer-events: none; 
+        }
+        .watermark span {
+            font-size: 10rem; /* Reduced size from 20rem */
+            color: rgba(244, 181, 181, 0.08); /* Slightly reduced opacity from 0.1 */
+            transform: rotate(-40deg); /* Diagonal effect */
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Existing styles remain unchanged */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f8f8;
+            width: 100%;
+            position: fixed;
+            top: 0;
+        }
+        .logo img {
+            width: 150px;
+            height: 150px;
+            
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-left: 30px;
+        }
+        .login-signup {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-start;
+            margin-left: 50px; /* Shift buttons to the left */
+            margin-right: 40px;
+        }
+        .login-signup a {
+            padding: 8px 15px;
+            background: rgb(110, 1, 1);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+        .login-signup a:hover {
+            transform: scale(1.05);
+        }
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10px;
+            margin-top: 120px; /* Adjust for header height */
+        }
+        h1 {
+            font-size: clamp(24px, 8vw, 48px);
+            color: #000;
+            margin-bottom: 10px;
+            white-space: pre; /* Preserve spaces for typing effect */
+        }
+        p {
+            font-size: clamp(14px, 4vw, 18px);
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: transparent; /* Removed background */
+            color: rgb(110, 1, 1); /* Matches logo color */
+            border: 2px solid rgb(110, 1, 1); /* Added border to maintain visibility */
+            border-radius: 10px; /* Kept consistent with existing button style */
+            cursor: pointer;
+            font-size: clamp(14px, 3vw, 16px);
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+        .footer {
+            width: 100%;
+            padding: 10px 0;
+            background-color: #f8f8f8;
+            position: fixed;
+            bottom: 0;
+            overflow: hidden; /* Hide overflow for marquee effect */
+        }
+        .footer .contact-info {
+            display: inline-block; /* Allow marquee to scroll */
+            white-space: nowrap; /* Prevent text wrapping */
+            animation: marquee 15s linear infinite; /* Smooth scrolling animation */
+        }
+        .footer .contact-info a, .footer .contact-info p {
+            color: rgb(110, 1, 1);
+            text-decoration: none;
+            margin: 0 20px; /* Space between items */
+            display: inline-flex; /* Inline flex for alignment */
+            align-items: center;
+            font-size: 14px;
+        }
+        .footer i {
+            margin-right: 5px;
+        }
+        /* Marquee animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); } /* Start from right */
+            100% { transform: translateX(-100%); } /* Move to left */
+        }
+        /* Pause animation on hover */
+        .footer .contact-info:hover {
+            animation-play-state: paused;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .logo img {
+                margin-bottom: 15px;
+            }
+            .login-signup {
+                margin-left: 50px;
+                justify-content: center;
+                gap: 50px;
+            }
+            .login-signup a {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+            .content {
+                margin-top: 100px; /* Adjust for smaller header */
+            }
+            .watermark span {
+                font-size: 7rem; /* Reduced from 15rem */
+            }
+        }
+        @media (max-width: 480px) {
+            .logo img {
+                width: 100px;
+                height: 100px;
+            }
+            h1 {
+                font-size: clamp(20px, 8vw, 36px);
+            }
+            p {
+                font-size: clamp(12px, 4vw, 16px);
+            }
+            .button {
+                padding: 10px 10px;
+                font-size: clamp(12px, 3vw, 14px);
+            }
+            .footer .contact-info {
+                animation-duration: 10s; /* Faster scroll on smaller screens */
+            }
+            .watermark span {
+                font-size: 5rem; /* Reduced from 10rem */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Watermark -->
+    <div class="watermark">
+        <span>S.O.S</span>
+    </div>
+
+    <div class="header">
+        <div class="logo">
+            <img src="img/logo.png">
+        </div>
+        <div class="login-signup">
+            <a href="connexion.html">Connexion</a>
+            <a href="inscription.html">S'inscrire</a>
+        </div>
+    </div>
+    <div class="content">
+        <h1 id="welcome-message"></h1>
+        <p>Commencez à estimer en quelques clics.</p>
+        <a href="guest-devis.php"> 
+        <button class="button">Entrer sans connexion</button>
+        </a>
+    </div>
+    <div class="footer">
+        <div class="contact-info">
+            <a href="tel:+33661474617"><i class="fas fa-phone"></i> 06 61 47 46 17</a>
+            <a href="mailto:mahi.sos@gmail.com"><i class="fas fa-envelope"></i> mahi.sos@gmail.com</a>
+            <p><i class="fas fa-map-marker-alt"></i> Apt. 9, Imm Ghars Bouinane</p>
+        </div>
+    </div>
+
+    <script>
+        const message = "Bienvenue sur la plateforme";
+        let index = 0;
+        const speed = 100; // Speed in milliseconds per character
+
+        function typeMessage() {
+            if (index < message.length) {
+                document.getElementById("welcome-message").innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeMessage, speed);
+            }
+        }
+
+        // Start the typing effect when the page loads
+        window.onload = function() {
+            typeMessage();
+        };
+    </script>
+</body>
+</html>

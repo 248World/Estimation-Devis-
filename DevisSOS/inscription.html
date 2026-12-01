@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .auth-container {
+            display: flex;
+            width: 90%;
+            max-width: 1000px;
+            height: auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .auth-left, .auth-right {
+            flex: 1;
+            padding: 25px;
+        }
+        .auth-left {
+            background-color: #720202;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo-box {
+            margin: 0 auto 15px;
+        }
+        .logo-box img {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .auth-left h1 {
+            font-size: clamp(18px, 3.5vw, 28px);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid white; /* Cursor for typing effect */
+            width: 0; /* Start with zero width */
+            animation: typing 3s steps(30, end) forwards, blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+        .auth-left p {
+            font-size: clamp(12px, 2vw, 14px);
+        }
+        .auth-right {
+            overflow-y: auto;
+        }
+        .auth-right h2 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 22px;
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 100%;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 10px;
+            max-width: 100%;
+        }
+        .form-group svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            z-index: 1;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px 8px 8px 35px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            padding: 8px 8px 8px 35px;
+            resize: vertical;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #720202;
+            box-shadow: 0 0 5px rgba(211, 47, 47, 0.3);
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .checkbox-group input {
+            margin: 0;
+        }
+        .error-message {
+            color: red;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .button.primary {
+            background: #720202;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        .button.primary:hover {
+            transform: scale(1.05);
+        }
+        .auth-redirect {
+            text-align: center;
+            font-size: 14px;
+        }
+        .auth-redirect a {
+            color: #720202;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 90%;
+                height: auto;
+            }
+            .auth-left, .auth-right {
+                padding: 15px;
+            }
+            .auth-left {
+                justify-content: center;
+                align-items: center;
+            }
+            .logo-box img {
+                width: 90px;
+                height: 90px;
+            }
+            .auth-left h1 {
+                font-size: clamp(16px, 3.5vw, 24px);
+                animation: typing 2.5s steps(30, end) forwards, blink-caret 0.75s step-end infinite; /* Faster animation on smaller screens */
+            }
+        }
+        @media (max-width: 480px) {
+            .auth-left h1 {
+                font-size: clamp(14px, 3vw, 20px);
+                animation: typing 2s steps(30, end) forwards, blink-caret 0.75s step-end infinite; /* Even faster animation */
+            }
+            .auth-left p {
+                font-size: clamp(10px, 2vw, 12px);
+            }
+            .auth-right h2 {
+                font-size: 18px;
+            }
+            .form-group input, .form-group textarea {
+                font-size: 12px;
+                padding: 6px 6px 6px 30px;
+            }
+            .form-group svg {
+                width: 16px;
+                height: 16px;
+                left: 8px;
+            }
+            .button.primary {
+                font-size: 12px;
+                padding: 8px;
+            }
+            .auth-redirect, .auth-redirect a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="logo-container">
+                <div class="logo-box">
+                    <img src="img/logo.png">
+                </div>
+            </div>
+            <h1>Rejoignez-nous dès maintenant !</h1>
+            <p>Créez votre compte pour gérer vos devis en toute simplicité.</p>
+        </div>
+        <div class="auth-right">
+            <h2>Créer un nouveau compte</h2>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <input type="text" id="nom" name="nom" placeholder="Entrez votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <input type="email" id="email" name="email" placeholder="Entrez votre e-mail" required>
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <input type="tel" id="tel" name="tel" placeholder="Entrez votre numéro de téléphone">
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <textarea id="addresse" name="addresse" placeholder="Entrez votre adresse" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <input type="text" id="ice" name="ice" placeholder="Entrez votre ICE (optionnel)">
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe (min 6 caractères)" required>
+                </div>
+                <div class="form-group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirmer le mot de passe" required>
+                </div>
+                <div class="form-options">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">J'accepte les conditions d'utilisation</label>
+                    </div>
+                </div>
+                <div id="register-error" class="error-message" style="display: none;"></div>
+                <button type="submit" class="button primary">S'inscrire</button>
+                <div class="auth-redirect">
+                    <p>Vous avez déjà un compte ? <a href="connexion.html">Connectez-vous</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const errorDiv = document.getElementById('register-error');
+            errorDiv.style.display = 'none';
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            if (data.password !== data.confirmPassword) {
+                showError('Les mots de passe ne correspondent pas.');
+                return;
+            }
+            
+            if (data.password.length < 6) {
+                showError('Le mot de passe doit contenir au moins 6 caractères.');
+                return;
+            }
+            
+            if (!data.terms) {
+                showError('Vous devez accepter les conditions d\'utilisation.');
+                return;
+            }
+            
+            delete data.confirmPassword;
+            delete data.terms;
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Inscription en cours...';
+            submitBtn.disabled = true;
+            
+            fetch('php/register.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Inscription réussie ! Vous pouvez maintenant vous connecter.');
+                    window.location.href = 'connexion.html';
+                } else {
+                    showError(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError('Erreur lors de l\'inscription. Veuillez réessayer.');
+            })
+            .finally(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('register-error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
